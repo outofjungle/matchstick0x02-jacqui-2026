@@ -121,7 +121,9 @@ colors start fresh from a random color.
 
 - **Controller:** M5Stack Stamp Pico (ESP32-PICO-D4). PlatformIO board `pico32`, Arduino framework.
 - **LEDs:** 4 strands of 100 WS2812B pixels (5 V, one data line each), color order GRB.
-- **Brightness:** capped at 191/255, about 75% (`STRAND_BRIGHTNESS`), to limit power draw.
+- **Brightness:** the strands are capped at 191/255, about 75% (`STRAND_BRIGHTNESS`), to limit power draw.
+  The RGB LED is much dimmer: it breathes between values 25 and 75 (`MIN_VALUE` and `MAX_VALUE` in
+  `src/holiday/controls/breath.h`), and the same cap applies on top.
 
 | Function | GPIO | Notes |
 |----------|------|-------|
@@ -194,7 +196,7 @@ Everything is under `src/holiday/`:
 | `controls/button_fsm.h` | Button debouncing (30 ms), as a small state machine |
 | `controls/lock_state.h` | The saved 16-byte record (magic, version, lock flags, held animation, frozen hues, CRC-32) and its validation |
 | `controls/lock_store.h` | Reads and writes that record in the ESP32's flash (NVS), only when a lock changes |
-| `controls/breath.h` | The RGB LED's breathing curve (4 s period) |
+| `controls/breath.h` | The RGB LED's breathing curve (4 s period, brightness 25 to 75) |
 
 The state machine's transition table is checked at compile time, and a lock never coexists with a
 running crossfade.
@@ -204,7 +206,8 @@ running crossfade.
 1. Write a class in `src/holiday/animations/` that extends `Animation` (`reset`, `update`, `render`).
 2. In `animations/registry.h`: include it, add its id at the end of `AnimId` (ids are saved in flash
    with a lock, so never renumber), a row in `ANIM_INFO` (name and lap count), a place in
-   `ANIM_ORDER`, and an instance plus a case in `AnimationSet`. The build fails if `ANIM_ORDER` doesn't list every animation exactly once.
+   `ANIM_ORDER`, and an instance plus a case in `AnimationSet`. The build fails if `ANIM_ORDER`
+   doesn't list every animation exactly once.
 
 ## License
 

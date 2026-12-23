@@ -10,8 +10,8 @@
 namespace breath {
 
 constexpr uint32_t PERIOD_MS = 4000;   // one full breath: up and back down
-constexpr uint8_t  MIN_VALUE = 30;     // dimmest point; never fully dark, so the color stays visible
-constexpr uint8_t  MAX_VALUE = 255;
+constexpr uint8_t  MIN_VALUE = 25;     // dimmest point; never fully dark, so the color stays visible
+constexpr uint8_t  MAX_VALUE = 75;     // brightest point, and the level of the solid (hue locked) LED
 
 inline uint8_t value(uint32_t nowMs) {
     float phase = (float)(nowMs % PERIOD_MS) / (float)PERIOD_MS;   // 0..1 through the breath

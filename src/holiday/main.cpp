@@ -88,7 +88,7 @@ static void pollButtons() {
 
 // Hue unlocked: the LED breathes (the colors are drifting). Hue locked: it stays solid.
 static void updateRgbLed() {
-    uint8_t value = hueLocked() ? 255 : breath::value(millis());
+    uint8_t value = hueLocked() ? breath::MAX_VALUE : breath::value(millis());
     rgbLed[0] = CHSV(channels[0].currentHue(), 255, value);
 }
 
