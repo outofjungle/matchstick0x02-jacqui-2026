@@ -14,7 +14,7 @@
 
 class TriadicTwinkle {
 public:
-    static constexpr uint8_t  MAX_TWINKLES = 20;     // 10% of 200 LEDs (as in sputter)
+    static constexpr uint8_t  MAX_TWINKLES = 10;     // 10% of 100 LEDs (as in sputter)
     static constexpr uint8_t  CRASH_FRAMES = 2;
     static constexpr uint8_t  RISE_FRAMES = 2;
     static constexpr uint8_t  FINAL_CRASH_FRAMES = 2;

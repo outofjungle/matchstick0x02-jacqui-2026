@@ -23,7 +23,7 @@ env/
 .LSOverride
 
 # Editor
-.vscode/settings.json
+.vscode/
 .idea/
 *.swp
 *.swo

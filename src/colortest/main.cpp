@@ -18,7 +18,7 @@
 //   green    | blue       | red        =>  BRG
 //   blue     | red        | green      =>  RBG
 
-static constexpr uint16_t TEST_LEDS = 100;
+static constexpr uint16_t TEST_LEDS = (STRAND_LEDS < 100) ? STRAND_LEDS : 100;   // never past the buffer
 
 static CRGB leds[NUM_CHANNELS][STRAND_LEDS];
 

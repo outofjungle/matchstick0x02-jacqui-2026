@@ -16,7 +16,7 @@ public:
     static constexpr uint8_t RAINDROP_MAX_FRAMES = 30;      // 1.5 s lifecycle
     static constexpr float   MIN_VARIANCE = 0.1f;
     static constexpr float   MAX_VARIANCE = 10.0f;
-    static constexpr uint8_t MAX_RAINDROPS = 6;             // 6 per 200 LEDs (as in sputter)
+    static constexpr uint8_t MAX_RAINDROPS = 3;             // 6 per 200 LEDs in sputter, scaled to 100
     static constexpr uint8_t MAX_SPAWN_ATTEMPTS = 10;
 
     void begin() { reset(); }
