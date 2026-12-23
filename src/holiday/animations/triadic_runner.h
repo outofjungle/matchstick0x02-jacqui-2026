@@ -1,25 +1,23 @@
 #pragma once
 
+#include "animation.h"
 #include "common.h"
 
-// Triadic runner for a single strand, ported from homekit-matchstick-sputter
-// (animation/runner/runner_base.h + triadic_runner.h).
+// Triadic runner for a single strand.
 //
 // Base layer: MarkovBase around the primary hue.
 // Runner layer: soft blobs (Gaussian-blended, RUNNER_LENGTH LEDs long) travel from
 //   LED 0 to the end of the strand. Each picks one of three triadic hues.
 
-class TriadicRunner {
+class TriadicRunner final : public Animation {
 public:
     static constexpr uint8_t RUNNER_LENGTH = 30;      // LEDs per runner
     static constexpr float   GAUSSIAN_VARIANCE = 2.5f;
-    static constexpr uint8_t MAX_RUNNERS = 2;         // sputter default on 200 LEDs; fits 100
+    static constexpr uint8_t MAX_RUNNERS = 2;         // fits 100 LEDs
     static constexpr uint8_t MAX_RUNNER_SLOTS = 3;
     static constexpr uint8_t RUNNER_SPEED = 3;        // LEDs per frame (60 LEDs/s at 20 fps)
 
-    void begin() { reset(); }
-
-    void reset() {
+    void reset() override {
         base.reset();
         // Gaussian blend weights, peak (255) in the middle of the runner
         const float half = RUNNER_LENGTH / 2.0f;
@@ -32,12 +30,12 @@ public:
         framesSinceSpawn = 0;
     }
 
-    void update(uint8_t primary) {
+    void update(uint8_t primary) override {
         base.update();
         updateRunners(primary);
     }
 
-    void render(CRGB* leds, uint8_t primary) const {
+    void render(CRGB* leds, uint8_t primary) const override {
         using namespace holiday;
         for (uint16_t i = 0; i < N; i++) {
             CRGB baseColor = base.color(i, primary);

@@ -2,18 +2,16 @@
 
 #include <Arduino.h>
 #include <FastLED.h>
+#include "../constants.h"
 
 // Shared constants and the Markov base layer used by every holiday animation.
 // Hues use FastLED's 8-bit scale (0-255 = full circle); 120deg == 85.
 
 namespace holiday {
 
-constexpr uint16_t N = STRAND_LEDS;
-constexpr uint32_t FRAME_MS = 50;           // 20 fps
-
 constexpr uint8_t TRIAD[3] = {0, 85, 170};  // 0, 120, 240 degrees
 constexpr uint8_t HUE_JITTER = 3;           // +/- hue units on each overlay color
-constexpr uint8_t PRIMARY_SAT = 255;        // original sputter used 0 (white) for the primary hue
+constexpr uint8_t PRIMARY_SAT = 255;        // fully saturated, so the primary hue shows as color
 
 // Pick one of the three triadic hues around `primary`, with a little jitter.
 inline void pickTriadicColor(uint8_t primary, uint8_t& hue, uint8_t& sat) {
@@ -24,7 +22,7 @@ inline void pickTriadicColor(uint8_t primary, uint8_t& hue, uint8_t& sat) {
 }
 
 // Per-LED random-walk base layer: hue, brightness and saturation each drift
-// with momentum around the primary hue (ported from markov_base_layer.h).
+// with momentum around the primary hue.
 class MarkovBase {
 public:
     static constexpr int8_t  HUE_SPREAD = 4;      // +/- hue units (~ +/-5 deg)

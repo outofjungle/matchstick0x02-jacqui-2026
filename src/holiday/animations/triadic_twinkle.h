@@ -1,9 +1,9 @@
 #pragma once
 
+#include "animation.h"
 #include "common.h"
 
-// Triadic twinkle for a single strand, ported from homekit-matchstick-sputter
-// (animation/twinkle/twinkle_base.h + triadic_twinkle.h).
+// Triadic twinkle for a single strand.
 //
 // Base layer: MarkovBase around the primary hue.
 // Twinkle layer: slots, each running a 4-phase cycle on one LED:
@@ -12,9 +12,9 @@
 //   3. Sat journey - slow saturation shift toward the far end (color <-> white)
 //   4. Final crash - rapid fade to black, LED rejoins the base layer
 
-class TriadicTwinkle {
+class TriadicTwinkle final : public Animation {
 public:
-    static constexpr uint8_t  MAX_TWINKLES = 10;     // 10% of 100 LEDs (as in sputter)
+    static constexpr uint8_t  MAX_TWINKLES = 10;     // 10% of 100 LEDs
     static constexpr uint8_t  CRASH_FRAMES = 2;
     static constexpr uint8_t  RISE_FRAMES = 2;
     static constexpr uint8_t  FINAL_CRASH_FRAMES = 2;
@@ -25,20 +25,18 @@ public:
     static constexpr uint8_t  SPAWNS_PER_FRAME = 3;
     static constexpr uint16_t RAMP_FRAMES = 4000 / holiday::FRAME_MS;  // density ramps up over ~4 s
 
-    void begin() { reset(); }
-
-    void reset() {
+    void reset() override {
         base.reset();
         for (auto& t : slots) t.phase = NONE;
         rampFrame = 0;
     }
 
-    void update(uint8_t primary) {
+    void update(uint8_t primary) override {
         base.update();
         updateTwinkles(primary);
     }
 
-    void render(CRGB* leds, uint8_t primary) const {
+    void render(CRGB* leds, uint8_t primary) const override {
         using namespace holiday;
         for (uint16_t i = 0; i < N; i++) leds[i] = base.color(i, primary);
         for (auto& t : slots)

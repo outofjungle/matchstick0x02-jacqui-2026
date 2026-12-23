@@ -5,7 +5,7 @@
 // Step 1: confirm the LED color order.
 //
 // The first TEST_LEDS LEDs of every channel are lit RED, sent through COLOR_ORDER
-// (GRB, the order homekit-matchstick-sputter uses). If they look red, GRB is right.
+// (GRB). If they look red, GRB is right.
 // Press the button (GPIO0) or send any key over serial to try GREEN, then BLUE.
 //
 // If the colors are wrong, change COLOR_ORDER in platformio.ini:

@@ -1,39 +1,37 @@
 #pragma once
 
+#include "animation.h"
 #include "common.h"
 
-// Triadic rain for a single strand, ported from homekit-matchstick-sputter
-// (animation/rain/rain_base.h + triadic_rain.h).
+// Triadic rain for a single strand.
 //
 // Base layer: MarkovBase around the primary hue.
 // Raindrop layer: stationary drops fade in/out with a time-varying Gaussian.
 //   Each drop picks one of three triadic hues (primary, +120deg, +240deg).
 // The primary hue is supplied by the caller each frame (it drifts around the wheel).
 
-class TriadicRain {
+class TriadicRain final : public Animation {
 public:
     static constexpr uint8_t RAINDROP_LENGTH = 11;          // must be odd
     static constexpr uint8_t RAINDROP_MAX_FRAMES = 30;      // 1.5 s lifecycle
     static constexpr float   MIN_VARIANCE = 0.1f;
     static constexpr float   MAX_VARIANCE = 10.0f;
-    static constexpr uint8_t MAX_RAINDROPS = 3;             // 6 per 200 LEDs in sputter, scaled to 100
+    static constexpr uint8_t MAX_RAINDROPS = 3;             // 3% of 100 LEDs
     static constexpr uint8_t MAX_SPAWN_ATTEMPTS = 10;
 
-    void begin() { reset(); }
-
-    void reset() {
+    void reset() override {
         base.reset();
         for (auto& d : drops) d.active = false;
         framesSinceSpawn = 0;
     }
 
     // Advance one frame.
-    void update(uint8_t primary) {
+    void update(uint8_t primary) override {
         base.update();
         updateDrops(primary);
     }
 
-    void render(CRGB* leds, uint8_t primary) const {
+    void render(CRGB* leds, uint8_t primary) const override {
         using namespace holiday;
         for (uint16_t i = 0; i < N; i++) {
             CRGB baseColor = base.color(i, primary);
