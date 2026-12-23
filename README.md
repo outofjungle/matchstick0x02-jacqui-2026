@@ -3,6 +3,29 @@
 Holiday lights on an M5Stack Stamp Pico: four channels of 100 WS2812B LEDs on
 GPIO 26 / 18 / 19 / 25. No HomeKit or WiFi.
 
+## Hardware
+
+- **Controller:** M5Stack Stamp Pico (ESP32-PICO-D4). PlatformIO board `pico32`, Arduino framework.
+- **LEDs:** 4 strands of 100 WS2812B pixels (5 V, one data line each), color order GRB.
+- **Brightness:** capped at 128/255 (`STRAND_BRIGHTNESS`) to limit power draw.
+
+| Function | GPIO | Notes |
+|----------|------|-------|
+| Channel 1 data | 26 | WS2812B strand 1 |
+| Channel 2 data | 18 | WS2812B strand 2 |
+| Channel 3 data | 19 | WS2812B strand 3 |
+| Channel 4 data | 25 | WS2812B strand 4 |
+| Animation button | 0 | active low, internal pull-up; tap = next animation |
+| USB serial | - | 115200 baud, log output and the color test's advance key |
+
+Pins are defined in `src/config.h`.
+
+- GPIO0 is a boot-strapping pin: don't hold the button while the board powers up or resets, or it
+  enters the bootloader. Hold it on purpose to flash a board that won't connect.
+- Power: 100 pixels draw up to about 6 A each at full white, so 4 strands can draw up to about 24 A.
+  At brightness 128 the animations stay well below that, but size the 5 V supply for the worst case
+  and share ground between the supply and the controller.
+
 ## Step 1: check the color order
 
     make flash-colortest
